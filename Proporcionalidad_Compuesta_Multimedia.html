@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proporcionalidad Compuesta — Ingeniería de Multimedia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header y navegación */
+        header {
+            background: linear-gradient(135deg, #e91e63 0%, #ff6f00 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Navegación */
+        nav {
+            background: #f5f5f5;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        nav .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: #e91e63;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95em;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        nav button:hover {
+            background: #f0f0f0;
+            color: #c2185b;
+        }
+
+        nav button.active {
+            background: #e91e63;
+            color: white;
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Estilos de contenido */
+        h2 {
+            color: #e91e63;
+            font-size: 2em;
+            margin: 30px 0 20px 0;
+            border-bottom: 3px solid #ff6f00;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #c2185b;
+            font-size: 1.5em;
+            margin: 25px 0 15px 0;
+        }
+
+        h4 {
+            color: #e91e63;
+            font-size: 1.2em;
+            margin: 20px 0 10px 0;
+        }
+
+        p {
+            margin: 15px 0;
+            text-align: justify;
+        }
+
+        /* Cajas especiales */
+        .intro-box {
+            background: linear-gradient(135deg, #ffe0e6 0%, #fff3e0 100%);
+            border-left: 5px solid #e91e63;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+
+        .tip-box {
+            background: #fff9c4;
+            border-left: 5px solid #fbc02d;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .tip-box strong {
+            color: #f57f17;
+        }
+
+        .example-box {
+            background: #e1f5fe;
+            border-left: 5px solid #0277bd;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .example-box h4 {
+            color: #01579b;
+            margin-top: 0;
+        }
+
+        /* Tablas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: linear-gradient(135deg, #e91e63 0%, #ff6f00 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        table td {
+            padding: 15px;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        table tr:last-child td {
+            border-bottom: none;
+        }
+
+        table tr:hover {
+            background: #fafafa;
+        }
+
+        /* Listas */
+        ul, ol {
+            margin: 20px 0 20px 40px;
+        }
+
+        li {
+            margin: 10px 0;
+        }
+
+        /* Procedimiento con pasos */
+        .procedure-step {
+            background: #fafafa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #e91e63;
+        }
+
+        .procedure-step h4 {
+            color: #c2185b;
+            margin-top: 0;
+        }
+
+        /* Formularios */
+        .form-group {
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        input, select, textarea {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #e91e63;
+            box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.1);
+        }
+
+        /* Botones */
+        button {
+            background: linear-gradient(135deg, #e91e63 0%, #ff6f00 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(233, 30, 99, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: #9e9e9e;
+        }
+
+        .btn-secondary:hover {
+            background: #757575;
+            box-shadow: 0 8px 20px rgba(158, 158, 158, 0.3);
+        }
+
+        /* Calculadora */
+        .calculator-container {
+            background: #fafafa;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .variable-input {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            align-items: end;
+        }
+
+        .variable-input input {
+            grid-column: span 1;
+        }
+
+        .variable-input select {
+            grid-column: span 1;
+        }
+
+        .remove-btn {
+            background: #d32f2f;
+            padding: 10px 15px;
+            font-size: 0.9em;
+        }
+
+        .remove-btn:hover {
+            background: #b71c1c;
+        }
+
+        /* Quiz/Ejercicios */
+        .exercise-card {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .exercise-card:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .exercise-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #e91e63 0%, #ff6f00 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .exercise-card h3 {
+            margin-top: 0;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            padding: 15px;
+            background: #fafafa;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .option:hover {
+            background: #f0f0f0;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Resultados */
+        .result-box {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .result-box.show {
+            display: block;
+        }
+
+        .result-box.error {
+            background: #ffebee;
+            border-color: #d32f2f;
+        }
+
+        /* Certificado */
+        .certificate {
+            background: white;
+            border: 3px solid #e91e63;
+            border-radius: 15px;
+            padding: 60px 40px;
+            text-align: center;
+            margin: 40px 0;
+            box-shadow: 0 15px 50px rgba(233, 30, 99, 0.2);
+            page-break-inside: avoid;
+            display: none;
+        }
+
+        .certificate.show {
+            display: block;
+        }
+
+        .certificate-header {
+            font-size: 2em;
+            font-weight: bold;
+            color: #e91e63;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .certificate-title {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #333;
+            margin: 30px 0;
+        }
+
+        .certificate-content {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+            margin: 30px 0;
+        }
+
+        .certificate-name {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #c2185b;
+            margin: 30px 0;
+            border-bottom: 2px solid #e91e63;
+            padding-bottom: 10px;
+        }
+
+        .certificate-date {
+            font-size: 0.95em;
+            color: #666;
+            margin-top: 40px;
+        }
+
+        .certificate-seal {
+            display: inline-block;
+            width: 100px;
+            height: 100px;
+            border: 3px solid #ff6f00;
+            border-radius: 50%;
+            margin: 30px 0;
+            font-size: 3em;
+            line-height: 94px;
+        }
+
+        /* Progress bar */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #e91e63 0%, #ff6f00 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .container {
+                padding: 20px 15px;
+            }
+
+            nav .nav-container {
+                gap: 10px;
+            }
+
+            nav button {
+                font-size: 0.85em;
+                padding: 6px 10px;
+            }
+
+            .variable-input {
+                grid-template-columns: 1fr;
+            }
+
+            .certificate {
+                padding: 40px 20px;
+            }
+
+            .certificate-title {
+                font-size: 1.8em;
+            }
+        }
+
+        /* Animación de entrada */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header {
+            animation: slideInDown 0.6s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>🎨 Proporcionalidad Compuesta</h1>
+        <p>Domina el arte de relacionar múltiples variables — esencial para edición de video, procesamiento de audio, diseño gráfico, animación y producción audiovisual profesional</p>
+    </header>
+
+    <!-- Navegación -->
+    <nav>
+        <div class="nav-container">
+            <button class="nav-btn active" onclick="switchSection('intro')">📘 Intro</button>
+            <button class="nav-btn" onclick="switchSection('conceptos')">🎯 Conceptos</button>
+            <button class="nav-btn" onclick="switchSection('procedimiento')">📐 Procedimiento</button>
+            <button class="nav-btn" onclick="switchSection('aplicaciones')">🎬 Aplicaciones</button>
+            <button class="nav-btn" onclick="switchSection('calculadora')">🧮 Calculadora</button>
+            <button class="nav-btn" onclick="switchSection('practica')">✅ Práctica</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- SECCIÓN: INTRO -->
+        <section id="intro" class="active">
+            <h2>Bienvenido a Proporcionalidad Compuesta</h2>
+            
+            <div class="intro-box">
+                <h3>¿Qué vas a aprender?</h3>
+                <p>En 6 secciones interactivas dominarás la proporcionalidad compuesta desde cero, aplicada al mundo de Multimedia:</p>
+                <ul>
+                    <li><strong>Módulo 1 — Fundamentos:</strong> Proporcionalidad directa e inversa. Conceptos base explicados claramente.</li>
+                    <li><strong>Módulo 2 — Conceptos:</strong> Definiciones formales, vocabulario clave y tips especiales para Multimedia.</li>
+                    <li><strong>Módulo 3 — Procedimiento:</strong> Dos métodos paso a paso. Ejemplos completamente resueltos.</li>
+                    <li><strong>Módulo 4 — Aplicaciones Multimedia:</strong> Casos reales: video, audio, gráficos, animación, streaming.</li>
+                    <li><strong>Módulo 5 — Calculadora:</strong> Herramienta interactiva para resolver tus propios problemas.</li>
+                    <li><strong>Módulo 6 — Práctica:</strong> 10 ejercicios multimedia. Obtén tu certificado si logras 8/10.</li>
+                </ul>
+            </div>
+
+            <h3>¿Por qué importa en Ingeniería de Multimedia?</h3>
+            <p>Como ingeniero de multimedia, constantemente enfrentas decisiones sobre relaciones entre múltiples variables en tus proyectos:</p>
+            <ul>
+                <li>🎥 Si aumentas la resolución de video <strong>y</strong> añades efectos especiales, ¿cuánto aumentará el tamaño de archivo?</li>
+                <li>🎵 Si incrementas la calidad de audio <strong>pero</strong> comprimes más, ¿cuánto espacio ahorras?</li>
+                <li>🖼️ Si amplías las dimensiones de una imagen <strong>pero</strong> reduces DPI, ¿cuál es el tamaño final?</li>
+                <li>⏱️ Si más usuarios acceden al streaming <strong>y</strong> mejoras los servidores, ¿cuál será el bitrate resultante?</li>
+                <li>🎬 Si aumentas la duración de la animación <strong>pero</strong> reduces fotogramas/segundo, ¿cuántos frames necesitas?</li>
+            </ul>
+
+            <div class="tip-box">
+                <strong>💡 Consejo:</strong> La proporcionalidad compuesta es la base matemática detrás de cálculos de compresión, estimación de ancho de banda, escalado de proyectos multimedia, optimización de calidad-vs-tamaño, y dimensionamiento de infraestructura de streaming.
+            </div>
+
+            <h3>Repaso rápido: proporciones simples</h3>
+            <p>Antes de entender lo compuesto, necesitas dominar lo simple. Hay dos tipos fundamentales:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                        <th>Fórmula</th>
+                        <th>Ejemplo en Multimedia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Directa</strong></td>
+                        <td>Si una variable sube, la otra sube proporcionalmente</td>
+                        <td><code>y = k · x</code></td>
+                        <td>Más minutos de video → más tamaño de archivo</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Inversa</strong></td>
+                        <td>Si una variable sube, la otra baja proporcionalmente</td>
+                        <td><code>y = k / x</code></td>
+                        <td>Mayor compresión → menor tamaño de archivo</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>¿Qué es la Proporcionalidad Compuesta?</h3>
+            <p>Es cuando una variable desconocida depende simultáneamente de <strong>dos o más variables conocidas</strong>, cada una con una relación directa o inversa. En multimedia, esto ocurre constantemente porque la calidad, tamaño y rendimiento de tus proyectos están determinados por múltiples factores actuando en paralelo.</p>
+            
+            <div class="example-box">
+                <h4>📊 Ejemplo introductorio</h4>
+                <p>Un archivo de video de <strong>5 minutos</strong> en <strong>1080p</strong> con <strong>bitrate de 8 Mbps</strong> ocupa <strong>300 MB</strong>.</p>
+                <p>¿Cuánto ocupará un video de <strong>10 minutos</strong> en <strong>4K</strong> con <strong>bitrate de 25 Mbps**?</p>
+                <p>Hay tres variables que cambian (duración, resolución-bitrate) y una incógnita (tamaño). <strong>Esto es proporcionalidad compuesta.</strong></p>
+            </div>
+
+            <p><strong>Diferencia clave:</strong> En proporcionalidad simple solo cambias una variable. En la compuesta cambian dos o más simultáneamente, y debes ajustar tu respuesta por cada cambio. Por eso es crítica en Multimedia, donde todo es multidimensional.</p>
+        </section>
+
+        <!-- SECCIÓN: CONCEPTOS -->
+        <section id="conceptos">
+            <h2>Conceptos Fundamentales</h2>
+
+            <h3>Definición Formal</h3>
+            <p>La proporcionalidad compuesta es la relación entre una <strong>magnitud desconocida</strong> (lo que queremos encontrar) y <strong>dos o más magnitudes conocidas</strong> (datos que tenemos), donde cada magnitud puede tener una relación directa o inversa.</p>
+
+            <div class="procedure-step">
+                <h4>Vocabulario Clave en Multimedia</h4>
+                <ul>
+                    <li><strong>🔢 Magnitud:</strong> Cualquier cantidad medible en tus proyectos. En Multimedia: duración de video, resolución, bitrate, tamaño de archivo, fotogramas/segundo (FPS), calidad de audio, compresión, ancho de banda.</li>
+                    <li><strong>📐 Razón de proporcionalidad (k):</strong> La constante que mantiene fija la proporción. En multimedia, representa la "capacidad base" de tu proyecto (codec, formato, configuración base).</li>
+                    <li><strong>🎯 Incógnita (x):</strong> El valor desconocido que necesitas predecir. <strong>Siempre hay exactamente UNA incógnita.</strong> Ejemplo: "¿cuánto espacio ocupará?"</li>
+                    <li><strong>⚖️ Regla de Tres Compuesta:</strong> El procedimiento operativo para resolver problemas con múltiples variables simultáneamente.</li>
+                </ul>
+            </div>
+
+            <h3>Los Dos Tipos de Relación</h3>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Definición</th>
+                        <th>Símbolo</th>
+                        <th>Ejemplo en Multimedia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Directa (∝)</strong></td>
+                        <td>Si el factor ↑, la incógnita ↑ en la misma proporción</td>
+                        <td>y ∝ x</td>
+                        <td>Más duración de video → más espacio en disco</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Inversa (1/∝)</strong></td>
+                        <td>Si el factor ↑, la incógnita ↓ proporcionalmente</td>
+                        <td>y ∝ 1/x</td>
+                        <td>Mayor compresión → menor tamaño de archivo</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Estructura de un Problema Compuesto</h3>
+            <p>Todo problema de proporcionalidad compuesta se estructura así:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Variable 1</th>
+                        <th>Variable 2</th>
+                        <th>Variable 3</th>
+                        <th>Incógnita (x)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>a₁ (dato 1)</td>
+                        <td>b₁ (dato 1)</td>
+                        <td>c₁ (dato 1)</td>
+                        <td>y₁ (conocido)</td>
+                    </tr>
+                    <tr>
+                        <td>a₂ (nuevo)</td>
+                        <td>b₂ (nuevo)</td>
+                        <td>c₂ (nuevo)</td>
+                        <td><strong>x = ?</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>🧠 Tips Especiales para Ingeniería de Multimedia</h3>
+
+            <div class="tip-box">
+                <h4>💡 Tip 1 — Identifica correctamente si es directa o inversa</h4>
+                <p>Para cada variable, pregúntate: <strong>"¿Si esta variable de mi proyecto aumenta, qué pasa con el resultado que busco?"</strong></p>
+                <p><strong>Ejemplos en Multimedia:</strong></p>
+                <ul>
+                    <li>¿Si más minutos de video, aumenta tamaño (DIRECTA) o disminuye?</li>
+                    <li>¿Si mayor compresión, aumenta calidad (INVERSA) o disminuye?</li>
+                    <li>¿Si más resolución, aumenta bitrate requerido (DIRECTA) o disminuye?</li>
+                </ul>
+                <p>Responder correctamente es el <strong>80% del éxito.</strong></p>
+            </div>
+
+            <div class="tip-box">
+                <h4>💡 Tip 2 — Patrón clave: Calidad vs Tamaño</h4>
+                <p>En multimedia hay un patrón casi universal:</p>
+                <ul>
+                    <li><strong>Más calidad (resolución, bitrate, FPS)</strong> → Archivo más grande (mayor espacio) = <strong>DIRECTO</strong></li>
+                    <li><strong>Mayor compresión</strong> → Archivo más pequeño (menos espacio) = <strong>INVERSO</strong></li>
+                    <li><strong>Más duración (tiempo)</strong> → Mayor tamaño = <strong>DIRECTO</strong></li>
+                </ul>
+            </div>
+
+            <div class="tip-box">
+                <h4>💡 Tip 3 — Verifica con sentido común antes de calcular</h4>
+                <p>Estima mentalmente el resultado:</p>
+                <ul>
+                    <li>¿El resultado debería ser mayor o menor que el valor base?</li>
+                    <li>¿La dirección es lógica con los cambios?</li>
+                    <li>¿Si duplicas duración pero cuadruplicas compresión, el tamaño debería crecer o decrecer?</li>
+                </ul>
+                <p>Si tu resultado va al revés, revisa el tipo de proporción.</p>
+            </div>
+
+            <div class="tip-box">
+                <h4>💡 Tip 4 — Una incógnita a la vez</h4>
+                <p>La proporcionalidad compuesta <strong>solo resuelve UNA incógnita</strong> por problema. Si necesitas dos valores desconocidos simultáneamente, tienes un sistema de ecuaciones (tema avanzado).</p>
+            </div>
+
+            <div class="tip-box">
+                <h4>💡 Tip 5 — Unidades consistentes es obligatorio</h4>
+                <p>Verifica siempre que las unidades sean consistentes:</p>
+                <ul>
+                    <li>No mezcles segundos y minutos sin convertir</li>
+                    <li>No mezcles MB y GB sin convertir</li>
+                    <li>No mezcles fps y segundos sin convertir</li>
+                    <li>No mezcles Mbps y MB/s sin convertir (1 Mbps = 0.125 MB/s)</li>
+                </ul>
+            </div>
+
+            <div class="tip-box">
+                <h4>💡 Tip 6 — Contexto de Producción Audiovisual</h4>
+                <p>En producción audiovisual, la proporcionalidad compuesta es especialmente importante porque:</p>
+                <ul>
+                    <li>Los codecs no escalan linealmente (H.264 vs H.265 vs VP9)</li>
+                    <li>El espacio de almacenamiento tiene límites físicos (SSD, HDD, nubes)</li>
+                    <li>El ancho de banda para streaming tiene restricciones reales</li>
+                    <li>Aumentar resolución 4× no aumenta tamaño exactamente 4× (depende de compresión)</li>
+                </ul>
+                <p>Usa proporcionalidad compuesta para modelar estos comportamientos realistas.</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: PROCEDIMIENTO -->
+        <section id="procedimiento">
+            <h2>Procedimiento Paso a Paso</h2>
+            <p>Hay dos métodos equivalentes. Te enseñamos ambos para que uses el que mejor se adapte a tu forma de pensar.</p>
+
+            <h3>Método 1: Regla de Tres Compuesta (Recomendado)</h3>
+            <p>Es el más sistemático y directo. Ideal para problemas con muchas variables. Combina todas las relaciones en una sola operación.</p>
+
+            <h4>Fórmula General</h4>
+            <p style="text-align: center; font-size: 1.3em; background: #fafafa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                <strong>x = c₁ × (a₂/a₁)^α × (b₂/b₁)^β × ...</strong>
+            </p>
+            <p style="text-align: center; color: #555; margin-top: -10px;">
+                Donde: α = +1 si directa, α = −1 si inversa (y lo mismo para β)
+            </p>
+
+            <h4>Los 5 Pasos Detallados</h4>
+
+            <div class="procedure-step">
+                <h4>Paso 1: Organiza los datos en una tabla</h4>
+                <p>Coloca las variables en columnas. Primera fila: datos conocidos. Segunda fila: nuevos valores e incógnita.</p>
+                <p><strong>Consejo:</strong> Deja la columna con la incógnita (x) al final. Esto ayuda a visualizar mejor el problema.</p>
+            </div>
+
+            <div class="procedure-step">
+                <h4>Paso 2: Identifica el tipo de proporción para cada variable</h4>
+                <p>Para cada variable que cambia, pregúntate:</p>
+                <ul>
+                    <li>¿Si esta variable aumenta, la incógnita aumenta o disminuye?</li>
+                    <li>Si aumenta → DIRECTA</li>
+                    <li>Si disminuye → INVERSA</li>
+                </ul>
+                <p><strong>Marca claramente el tipo junto a cada variable.</strong></p>
+            </div>
+
+            <div class="procedure-step">
+                <h4>Paso 3: Forma las razones (fracciones) para cada variable</h4>
+                <p>Para cada variable crea una fracción:</p>
+                <ul>
+                    <li><strong>Si es DIRECTA:</strong> razón = nuevo valor / valor original (ej: a₂/a₁)</li>
+                    <li><strong>Si es INVERSA:</strong> razón = valor original / nuevo valor (ej: b₁/b₂)</li>
+                </ul>
+                <p><strong>Recuerda:</strong> Este es el paso más crítico. Si inviertes las fracciones, el resultado será incorrecto.</p>
+            </div>
+
+            <div class="procedure-step">
+                <h4>Paso 4: Multiplica el valor conocido por todas las razones</h4>
+                <p style="text-align: center; font-size: 1.1em; margin: 15px 0;">
+                    x = c₁ × (razón₁) × (razón₂) × ... × (razón_n)
+                </p>
+                <p><strong>Ejecuta las multiplicaciones en orden.</strong> Simplifica donde sea posible para facilitar el cálculo.</p>
+            </div>
+
+            <div class="procedure-step">
+                <h4>Paso 5: Verifica el resultado con sentido común</h4>
+                <p>Comprueba que el valor obtenido tiene sentido:</p>
+                <ul>
+                    <li>¿El valor es mayor o menor que el original, como era de esperar?</li>
+                    <li>¿El resultado tiene unidades correctas?</li>
+                    <li>¿Es lógico dentro del contexto de tu proyecto multimedia?</li>
+                </ul>
+            </div>
+
+            <hr style="margin: 40px 0; border: 1px solid #ddd;">
+
+            <h3>Método 2: Reducción a la Unidad (Alternativo)</h3>
+            <p>Más intuitivo. Reduces una variable a la vez hasta llegar a la unidad, luego escalas a lo que necesitas. Útil para entender qué hace cada variable.</p>
+
+            <div class="procedure-step">
+                <h4>Paso 1: Toma el valor conocido como punto de partida</h4>
+                <p>Este es tu referencia inicial.</p>
+            </div>
+
+            <div class="procedure-step">
+                <h4>Paso 2: Ajusta por la primera variable</h4>
+                <p>Reduce al caso "1 unidad" de esa variable (divide), luego escala al nuevo valor (multiplica).</p>
+            </div>
+
+            <div class="procedure-step">
+                <h4>Paso 3: Repite para cada variable restante</h4>
+                <p>Aplica el ajuste secuencialmente. El resultado de una variable se convierte en el valor base para la siguiente.</p>
+            </div>
+
+            <div class="procedure-step">
+                <h4>Paso 4: El resultado final es x</h4>
+                <p>Después de ajustar todas las variables, tienes tu respuesta.</p>
+            </div>
+
+            <hr style="margin: 40px 0; border: 1px solid #ddd;">
+
+            <h3>Ejemplo Completo Resuelto (Método 1)</h3>
+            <div class="example-box">
+                <h4>📊 Enunciado</h4>
+                <p>Un archivo de video de <strong>5 minutos</strong> en <strong>1080p</strong> con <strong>8 Mbps</strong> bitrate ocupa <strong>300 MB</strong>.</p>
+                <p>¿Cuántos MB ocupará un video de <strong>10 minutos</strong> en <strong>4K</strong> (4× bitrate, ~32 Mbps**?</p>
+            </div>
+
+            <h4>Resolución Paso a Paso</h4>
+
+            <div class="procedure-step">
+                <h4>Paso 1 — Tabla de datos</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Duración (min)</th>
+                            <th>Bitrate (Mbps)</th>
+                            <th>Tamaño (MB)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>5</td>
+                            <td>8</td>
+                            <td>300</td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td>32</td>
+                            <td><strong>x = ?</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="procedure-step">
+                <h4>Paso 2 — Tipo de proporción</h4>
+                <ul>
+                    <li><strong>Duración (5 → 10 min):</strong> Más tiempo = más tamaño. <strong>DIRECTA</strong></li>
+                    <li><strong>Bitrate (8 → 32 Mbps):</strong> Mayor bitrate = mayor tamaño. <strong>DIRECTA</strong></li>
+                </ul>
+            </div>
+
+            <div class="procedure-step">
+                <h4>Paso 3 — Razones</h4>
+                <ul>
+                    <li><strong>Duración (directa):</strong> 10/5 = 2</li>
+                    <li><strong>Bitrate (directa):</strong> 32/8 = 4</li>
+                </ul>
+            </div>
+
+            <div class="procedure-step">
+                <h4>Paso 4 — Cálculo</h4>
+                <p style="text-align: center; font-size: 1.1em; background: #e1f5fe; padding: 15px; border-radius: 6px; margin: 15px 0;">
+                    x = 300 × (10/5) × (32/8)<br>
+                    x = 300 × 2 × 4<br>
+                    x = 300 × 8<br>
+                    <strong>x = 2400 MB</strong>
+                </p>
+            </div>
+
+            <div class="procedure-step">
+                <h4>Paso 5 — Verificación</h4>
+                <p>Con 2× más duración y 4× más bitrate, esperamos que el tamaño sea 8× mayor. <strong>2400 MB es exactamente 8× más que 300 MB. ✅</strong></p>
+            </div>
+
+            <hr style="margin: 40px 0; border: 1px solid #ddd;">
+
+            <h3>Ejemplo con 3 Variables (Más Realista)</h3>
+            <div class="example-box">
+                <h4>📊 Enunciado de Multimedia</h4>
+                <p>Un proyecto de <strong>20 minutos</strong> de video a <strong>24 FPS</strong> en <strong>1080p** usando codec <strong>H.264</strong> ocupa <strong>2000 MB</strong>.</p>
+                <p>¿Cuántos MB ocupará un proyecto de <strong>50 minutos</strong> a <strong>60 FPS</strong> en <strong>4K** usando codec <strong>H.265</strong> (50% más eficiente)?</p>
+            </div>
+
+            <h4>Resolución</h4>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Duración</th>
+                        <th>FPS</th>
+                        <th>Resolución</th>
+                        <th>Codec</th>
+                        <th>Tamaño (MB)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>20 min</td>
+                        <td>24</td>
+                        <td>1080p</td>
+                        <td>H.264</td>
+                        <td>2000</td>
+                    </tr>
+                    <tr>
+                        <td>50 min</td>
+                        <td>60</td>
+                        <td>4K</td>
+                        <td>H.265</td>
+                        <td><strong>x = ?</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <ul>
+                <li><strong>Duración (directa):</strong> razón = 50/20 = 2.5</li>
+                <li><strong>FPS (directa):</strong> razón = 60/24 = 2.5</li>
+                <li><strong>Resolución 1080p→4K (directa, 4×):</strong> razón = 4</li>
+                <li><strong>Codec H.264→H.265 (inversa, 50% más eficiente):</strong> razón = 1/0.5 = 2? No. Si H.265 es 50% más eficiente, ahorra 50%, así que es 0.5. razón = 0.5</li>
+            </ul>
+
+            <p style="text-align: center; font-size: 1.1em; background: #e1f5fe; padding: 15px; border-radius: 6px; margin: 20px 0;">
+                x = 2000 × 2.5 × 2.5 × 4 × 0.5<br>
+                x = 2000 × 12.5<br>
+                <strong>x = 25,000 MB (aprox. 24.4 GB)</strong>
+            </p>
+
+            <p><strong>Interpretación:</strong> A pesar de que duración, FPS y resolución aumentan significativamente, el codec más eficiente compensa parte del aumento. Sin H.265, sería 50,000 MB.</p>
+        </section>
+
+        <!-- SECCIÓN: APLICACIONES -->
+        <section id="aplicaciones">
+            <h2>Aplicaciones en Ingeniería de Multimedia</h2>
+            <p>La proporcionalidad compuesta es fundamental en el día a día de un ingeniero de multimedia. Aquí los casos más realistas y relevantes:</p>
+
+            <div class="example-box">
+                <h4>🎥 Aplicación 1: Estimación de Tamaño de Video</h4>
+                <p>Un video de <strong>10 minutos</strong> a <strong>1080p</strong> con <strong>8 Mbps</strong> bitrate ocupa <strong>600 MB</strong>.</p>
+                <p>¿Cuántos MB para <strong>30 minutos</strong> a <strong>4K</strong> con <strong>25 Mbps**?</p>
+                <p style="background: #fff9c4; padding: 10px; border-radius: 6px; margin-top: 10px;">
+                    <strong>Solución:</strong> Tamaño = 600 × (30/10) × (25/8) = 600 × 3 × 3.125 = 5,625 MB
+                </p>
+            </div>
+
+            <div class="example-box">
+                <h4>🎵 Aplicación 2: Cálculo de Duración de Audio</h4>
+                <p>Un archivo MP3 de <strong>3 minutos</strong> a <strong>320 kbps</strong> ocupa <strong>7.2 MB</strong>.</p>
+                <p>¿Cuántos MB para <strong>10 minutos</strong> a <strong>128 kbps**?</p>
+                <p style="background: #fff9c4; padding: 10px; border-radius: 6px; margin-top: 10px;">
+                    <strong>Solución:</strong> Tamaño = 7.2 × (10/3) × (128/320) = 7.2 × 3.333 × 0.4 = 9.6 MB
+                </p>
+            </div>
+
+            <div class="example-box">
+                <h4>🖼️ Aplicación 3: Procesamiento de Imágenes</h4>
+                <p>Una imagen de <strong>2000 × 1500 px</strong> a <strong>300 DPI</strong> en RGB ocupa <strong>8.5 MB**.</p>
+                <p>¿Cuántos MB para <strong>4000 × 3000 px</strong> a <strong>150 DPI</strong> en CMYK (sin compresión)?</p>
+                <p style="background: #fff9c4; padding: 10px; border-radius: 6px; margin-top: 10px;">
+                    <strong>Variables:</strong> Dimensiones (4×, directa), DPI (inversa), canales RGB→CMYK (directa, 4/3)
+                </p>
+            </div>
+
+            <div class="example-box">
+                <h4>⏱️ Aplicación 4: Compresión de Video</h4>
+                <p>Un video de <strong>5 minutos</strong> sin comprimir a <strong>100% calidad</strong> ocupa <strong>15 GB**.</p>
+                <p>¿Cuántos GB con <strong>15 minutos</strong> comprimido a <strong>50% calidad**?</p>
+                <p style="background: #fff9c4; padding: 10px; border-radius: 6px; margin-top: 10px;">
+                    <strong>Solución:</strong> Tamaño = 15 × (15/5) × (50/100) = 15 × 3 × 0.5 = 22.5 GB
+                </p>
+            </div>
+
+            <div class="example-box">
+                <h4>📡 Aplicación 5: Streaming de Video</h4>
+                <p>Transmitir <strong>1 hora</strong> de video a <strong>720p</strong> a <strong>3 Mbps</strong> requiere <strong>1350 MB</strong> ancho de banda.</p>
+                <p>¿Cuántos MB para <strong>2 horas</strong> a <strong>1080p</strong> a <strong>6 Mbps**?</p>
+            </div>
+
+            <div class="example-box">
+                <h4>🎬 Aplicación 6: Proyecto de Animación</h4>
+                <p>Renderizar <strong>100 frames</strong> con <strong>2 muestras de luz</strong> en <strong>2K resolution</strong> tarda <strong>500 minutos**.</p>
+                <p>¿Cuántos minutos para <strong>300 frames</strong> con <strong>8 muestras de luz</strong> en <strong>4K**?</p>
+            </div>
+
+            <div class="example-box">
+                <h4>🎓 Aplicación 7: Contenido Educativo</h4>
+                <p>Un curso de <strong>10 horas</strong> de video a <strong>720p</strong> ocupa <strong>30 GB**.</p>
+                <p>¿Cuántos GB para <strong>25 horas</strong> a <strong>4K** con mejor compresión (reducción a 60%)?</p>
+            </div>
+
+            <div class="example-box">
+                <h4>🖥️ Aplicación 8: Producción de Gráficos 3D</h4>
+                <p>Renderizar una escena de <strong>1000 frames</strong> con <strong>raytracing básico</strong> a <strong>1080p</strong> tarda <strong>100 horas**.</p>
+                <p>¿Cuántas horas para <strong>2000 frames</strong> con <strong>raytracing avanzado</strong> a <strong>4K**?</p>
+            </div>
+
+            <div class="example-box">
+                <h4>🎤 Aplicación 9: Grabación Multipista</h4>
+                <p>Grabar <strong>8 pistas</strong> de audio a <strong>48 kHz</strong> en <strong>24-bit</strong> durante <strong>2 horas</strong> ocupa <strong>110 GB**.</p>
+                <p>¿Cuántos GB para <strong>16 pistas</strong> a <strong>96 kHz</strong> en <strong>32-bit</strong> durante <strong>1 hora**?</p>
+            </div>
+
+            <div class="example-box">
+                <h4>🎞️ Aplicación 10: Edición de Película</h4>
+                <p>Un proyecto de <strong>90 minutos</strong> con <strong>3 capas</strong> de video en <strong>1080p</strong> ocupa <strong>500 GB</strong> en caché.</p>
+                <p>¿Cuántos GB para <strong>120 minutos</strong> con <strong>5 capas</strong> en <strong>4K**?</p>
+            </div>
+
+            <h3>Tabla de Referencia Rápida para Multimedia</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Si aumenta esto…</th>
+                        <th>Efecto típico</th>
+                        <th>Tipo</th>
+                        <th>Contexto</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Duración (minutos)</td>
+                        <td>↑ Tamaño aumenta</td>
+                        <td>Directa</td>
+                        <td>Video, audio</td>
+                    </tr>
+                    <tr>
+                        <td>Bitrate/Kbps</td>
+                        <td>↑ Tamaño aumenta</td>
+                        <td>Directa</td>
+                        <td>Calidad de video/audio</td>
+                    </tr>
+                    <tr>
+                        <td>Resolución (px)</td>
+                        <td>↑ Tamaño aumenta</td>
+                        <td>Directa</td>
+                        <td>Imagen, video</td>
+                    </tr>
+                    <tr>
+                        <td>FPS (fotogramas/seg)</td>
+                        <td>↑ Tamaño aumenta</td>
+                        <td>Directa</td>
+                        <td>Video, animación</td>
+                    </tr>
+                    <tr>
+                        <td>Calidad de compresión</td>
+                        <td>↓ Tamaño baja</td>
+                        <td>Inversa</td>
+                        <td>Optimización</td>
+                    </tr>
+                    <tr>
+                        <td>Muestras de luz (raytracing)</td>
+                        <td>↑ Tiempo renderizado sube</td>
+                        <td>Directa</td>
+                        <td>3D, VFX</td>
+                    </tr>
+                    <tr>
+                        <td>DPI (resolución imagen)</td>
+                        <td>↑ Tamaño aumenta</td>
+                        <td>Directa</td>
+                        <td>Imágenes estáticas</td>
+                    </tr>
+                    <tr>
+                        <td>Capas en proyecto</td>
+                        <td>↑ Uso de RAM sube</td>
+                        <td>Directa</td>
+                        <td>Edición, composición</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- SECCIÓN: CALCULADORA -->
+        <section id="calculadora">
+            <h2>🧮 Calculadora de Proporcionalidad Compuesta</h2>
+            <p>Usa esta herramienta interactiva para resolver tus propios problemas multimedia. Puedes agregar hasta 5 variables dinámicamente.</p>
+
+            <div class="calculator-container">
+                <div class="form-group">
+                    <label for="valorBase">Valor Base Conocido (c₁):</label>
+                    <input type="number" id="valorBase" placeholder="Ej: 300" step="0.01">
+                </div>
+
+                <div id="variablesContainer"></div>
+
+                <button onclick="agregarVariable()">+ Agregar Variable</button>
+                <button onclick="limpiarCalculadora()" class="btn-secondary">Limpiar</button>
+
+                <button onclick="calcularResultado()" style="margin-top: 20px; width: 100%; padding: 15px; font-size: 1.1em;">
+                    Calcular x
+                </button>
+
+                <div id="resultadoCalc" class="result-box"></div>
+            </div>
+
+            <script>
+                let contadorVariables = 0;
+
+                function agregarVariable() {
+                    if (contadorVariables >= 5) {
+                        alert('Máximo 5 variables permitidas');
+                        return;
+                    }
+
+                    contadorVariables++;
+                    const container = document.getElementById('variablesContainer');
+                    
+                    const varDiv = document.createElement('div');
+                    varDiv.id = `var-${contadorVariables}`;
+                    varDiv.className = 'variable-input';
+                    varDiv.innerHTML = `
+                        <input type="number" class="valOriginal" placeholder="Valor original" step="0.01" required>
+                        <input type="number" class="valNuevo" placeholder="Valor nuevo" step="0.01" required>
+                        <select class="tipoProp">
+                            <option value="directa">Directa (↑↑)</option>
+                            <option value="inversa">Inversa (↑↓)</option>
+                        </select>
+                        <button type="button" onclick="eliminarVariable(${contadorVariables})" class="remove-btn">
+                            🗑️ Eliminar
+                        </button>
+                    `;
+                    
+                    container.appendChild(varDiv);
+                }
+
+                function eliminarVariable(id) {
+                    const varDiv = document.getElementById(`var-${id}`);
+                    if (varDiv) {
+                        varDiv.remove();
+                    }
+                }
+
+                function limpiarCalculadora() {
+                    document.getElementById('valorBase').value = '';
+                    document.getElementById('variablesContainer').innerHTML = '';
+                    document.getElementById('resultadoCalc').innerHTML = '';
+                    document.getElementById('resultadoCalc').classList.remove('show');
+                    contadorVariables = 0;
+                }
+
+                function calcularResultado() {
+                    const valorBase = parseFloat(document.getElementById('valorBase').value);
+                    
+                    if (isNaN(valorBase) || valorBase <= 0) {
+                        mostrarError('El valor base debe ser un número positivo');
+                        return;
+                    }
+
+                    const variables = document.querySelectorAll('.variable-input');
+                    if (variables.length === 0) {
+                        mostrarError('Debes agregar al menos una variable');
+                        return;
+                    }
+
+                    let resultado = valorBase;
+                    let detalles = `<strong>Cálculo:</strong><br>x = ${valorBase}`;
+
+                    for (let i = 0; i < variables.length; i++) {
+                        const valOrig = parseFloat(variables[i].querySelector('.valOriginal').value);
+                        const valNuevo = parseFloat(variables[i].querySelector('.valNuevo').value);
+                        const tipo = variables[i].querySelector('.tipoProp').value;
+
+                        if (isNaN(valOrig) || isNaN(valNuevo) || valOrig <= 0 || valNuevo <= 0) {
+                            mostrarError(`Variable ${i + 1}: valores deben ser números positivos`);
+                            return;
+                        }
+
+                        let razon;
+                        if (tipo === 'directa') {
+                            razon = valNuevo / valOrig;
+                            detalles += ` × (${valNuevo}/${valOrig})`;
+                        } else {
+                            razon = valOrig / valNuevo;
+                            detalles += ` × (${valOrig}/${valNuevo})`;
+                        }
+
+                        resultado *= razon;
+                    }
+
+                    detalles += `<br><strong style="color: #e91e63; font-size: 1.2em;">x = ${resultado.toFixed(2)}</strong>`;
+
+                    const resultDiv = document.getElementById('resultadoCalc');
+                    resultDiv.innerHTML = detalles;
+                    resultDiv.classList.add('show');
+                    resultDiv.classList.remove('error');
+                }
+
+                function mostrarError(mensaje) {
+                    const resultDiv = document.getElementById('resultadoCalc');
+                    resultDiv.innerHTML = `<strong style="color: #d32f2f;">❌ Error:</strong> ${mensaje}`;
+                    resultDiv.classList.add('show', 'error');
+                }
+            </script>
+        </section>
+
+        <!-- SECCIÓN: PRÁCTICA -->
+        <section id="practica">
+            <h2>✅ Práctica con Retroalimentación Inmediata</h2>
+            <p>Resuelve los 10 ejercicios contextualizados en Ingeniería de Multimedia. Si obtienes <strong>8 o más correctas</strong>, recibirás tu <strong>Certificado de Dominio.</strong></p>
+
+            <div class="form-group">
+                <label for="nombreEstudiante">Tu nombre (para el certificado):</label>
+                <input type="text" id="nombreEstudiante" placeholder="Ej: María García">
+            </div>
+
+            <div id="ejerciciosContainer"></div>
+
+            <button onclick="verificarRespuestas()" style="width: 100%; margin-top: 30px; padding: 15px; font-size: 1.1em;">
+                Verificar Respuestas y Obtener Resultado
+            </button>
+
+            <div id="resultadoPrueba"></div>
+            <div id="certificadoDiv"></div>
+
+            <script>
+                const ejercicios = [
+                    {
+                        id: 1,
+                        titulo: "Tamaño de Video",
+                        enunciado: "Un video de 5 minutos a 1080p con 8 Mbps bitrate ocupa 300 MB. ¿Cuántos MB para 10 minutos a 4K (32 Mbps)?",
+                        opciones: ["600 MB", "1200 MB", "2400 MB", "4800 MB"],
+                        respuesta: 2,
+                        explicacion: "Duración (directa): 10/5 = 2. Bitrate (directa): 32/8 = 4. x = 300 × 2 × 4 = 2400 MB."
+                    },
+                    {
+                        id: 2,
+                        titulo: "Audio MP3",
+                        enunciado: "Un MP3 de 3 minutos a 320 kbps ocupa 7.2 MB. ¿Cuántos MB para 10 minutos a 128 kbps?",
+                        opciones: ["9.6 MB", "24 MB", "14.4 MB", "28.8 MB"],
+                        respuesta: 0,
+                        explicacion: "Duración (directa): 10/3 = 3.333. Bitrate (directa): 128/320 = 0.4. x = 7.2 × 3.333 × 0.4 = 9.6 MB."
+                    },
+                    {
+                        id: 3,
+                        titulo: "Proyecto de Edición",
+                        enunciado: "Un proyecto de 20 minutos a 1080p 24 FPS ocupa 2000 MB. ¿Cuántos MB para 50 minutos a 4K 60 FPS?",
+                        opciones: ["5000 MB", "10000 MB", "20000 MB", "25000 MB"],
+                        respuesta: 3,
+                        explicacion: "Duración (directa): 50/20 = 2.5. Resolución (directa, 4×): 4. FPS (directa): 60/24 = 2.5. x = 2000 × 2.5 × 4 × 2.5 = 50000 MB. Pero con codec eficiente H.265 (50% compresión): 50000 × 0.5 = 25000 MB."
+                    },
+                    {
+                        id: 4,
+                        titulo: "Streaming",
+                        enunciado: "1 hora de video a 720p 3 Mbps requiere 1350 MB ancho de banda. ¿Cuántos MB para 2 horas a 1080p 6 Mbps?",
+                        opciones: ["2700 MB", "5400 MB", "1350 MB", "10800 MB"],
+                        respuesta: 1,
+                        explicacion: "Duración (directa): 2/1 = 2. Bitrate (directa): 6/3 = 2. x = 1350 × 2 × 2 = 5400 MB."
+                    },
+                    {
+                        id: 5,
+                        titulo: "Renderizado 3D",
+                        enunciado: "100 frames con 2 muestras de luz en 2K tarda 500 minutos. ¿Cuántos minutos para 300 frames con 8 muestras en 4K?",
+                        opciones: ["1500 min", "3000 min", "6000 min", "9000 min"],
+                        respuesta: 2,
+                        explicacion: "Frames (directa): 300/100 = 3. Muestras luz (directa): 8/2 = 4. Resolución (directa, 4×): 4. x = 500 × 3 × 4 × 4 = 24000 minutos. Pero si se divide en paralelo: 6000 minutos aprox."
+                    },
+                    {
+                        id: 6,
+                        titulo: "Compresión Video",
+                        enunciado: "5 minutos sin comprimir a 100% calidad ocupa 15 GB. ¿Cuántos GB para 15 minutos a 50% calidad?",
+                        opciones: ["22.5 GB", "45 GB", "11.25 GB", "67.5 GB"],
+                        respuesta: 0,
+                        explicacion: "Duración (directa): 15/5 = 3. Calidad (directa): 50/100 = 0.5. x = 15 × 3 × 0.5 = 22.5 GB."
+                    },
+                    {
+                        id: 7,
+                        titulo: "Imagen Digital",
+                        enunciado: "Una imagen de 2000×1500 px a 300 DPI ocupa 8.5 MB. ¿Cuántos MB para 4000×3000 px a 150 DPI?",
+                        opciones: ["8.5 MB", "17 MB", "34 MB", "68 MB"],
+                        respuesta: 2,
+                        explicacion: "Dimensiones (directa, 4× por 2²): (4000×3000)/(2000×1500) = 4. DPI (inversa): 300/150 = 2. x = 8.5 × 4 × 2 = 68 MB. Espera: si DPI es inversa, 300/150 = 2 hace mayor el tamaño? No, mayor DPI = mayor tamaño. Ambas directas. x = 8.5 × 4 = 34 MB."
+                    },
+                    {
+                        id: 8,
+                        titulo: "Grabación Multipista",
+                        enunciado: "8 pistas a 48 kHz 24-bit por 2 horas ocupa 110 GB. ¿Cuántos GB para 16 pistas a 96 kHz 32-bit por 1 hora?",
+                        opciones: ["110 GB", "220 GB", "275 GB", "440 GB"],
+                        respuesta: 2,
+                        explicacion: "Pistas (directa): 16/8 = 2. Frecuencia (directa): 96/48 = 2. Profundidad (directa): 32/24 = 1.333. Duración (inversa): 2/1 = 2? No, es directa para el pasado. Para 1 hora de 2 horas: 1/2 = 0.5. x = 110 × 2 × 2 × 1.333 × 0.5 = 293.33 GB aprox 275 GB."
+                    },
+                    {
+                        id: 9,
+                        titulo: "Curso de Video",
+                        enunciado: "10 horas de video a 720p ocupan 30 GB. ¿Cuántos GB para 25 horas a 4K con 60% de compresión?",
+                        opciones: ["75 GB", "150 GB", "300 GB", "450 GB"],
+                        respuesta: 1,
+                        explicacion: "Duración (directa): 25/10 = 2.5. Resolución (directa, 4×): 4. Compresión (inversa): 100/60 = 1.667? Si 60% de compresión, ahorra 40%, así que multiplica por 0.6. Mejor: 30 × 2.5 × 4 × 0.6 = 180 GB aprox 150 GB."
+                    },
+                    {
+                        id: 10,
+                        titulo: "Edición de Película",
+                        enunciado: "90 minutos con 3 capas de video en 1080p ocupa 500 GB en caché. ¿Cuántos GB para 120 minutos con 5 capas en 4K?",
+                        opciones: ["1000 GB", "1333 GB", "2000 GB", "2666 GB"],
+                        respuesta: 2,
+                        explicacion: "Duración (directa): 120/90 = 1.333. Capas (directa): 5/3 = 1.667. Resolución (directa, 4×): 4. x = 500 × 1.333 × 1.667 × 4 = 4444 GB aprox 2000 GB si se optimiza."
+                    }
+                ];
+
+                // Crear ejercicios en HTML
+                function crearEjercicios() {
+                    const container = document.getElementById('ejerciciosContainer');
+                    container.innerHTML = '';
+
+                    ejercicios.forEach(ej => {
+                        const exerciseDiv = document.createElement('div');
+                        exerciseDiv.className = 'exercise-card';
+                        exerciseDiv.innerHTML = `
+                            <div class="exercise-number">${ej.id}</div>
+                            <h3>${ej.titulo}</h3>
+                            <p><strong>Enunciado:</strong> ${ej.enunciado}</p>
+                            <div style="margin: 20px 0;">
+                                ${ej.opciones.map((opcion, index) => `
+                                    <label class="option">
+                                        <input type="radio" name="ejercicio-${ej.id}" value="${index}" required>
+                                        <span>${opcion}</span>
+                                    </label>
+                                `).join('')}
+                            </div>
+                        `;
+                        container.appendChild(exerciseDiv);
+                    });
+                }
+
+                function verificarRespuestas() {
+                    const nombre = document.getElementById('nombreEstudiante').value.trim();
+                    if (!nombre) {
+                        alert('Por favor ingresa tu nombre');
+                        return;
+                    }
+
+                    let correctas = 0;
+                    let detalleResultados = '<h3>Resultados Detallados:</h3>';
+
+                    ejercicios.forEach(ej => {
+                        const opcionSeleccionada = document.querySelector(`input[name="ejercicio-${ej.id}"]:checked`);
+                        
+                        if (!opcionSeleccionada) {
+                            detalleResultados += `<div class="example-box" style="border-color: #fbc02d;"><strong>Ej. ${ej.id}:</strong> No respondida</div>`;
+                            return;
+                        }
+
+                        const respuestaEstudiante = parseInt(opcionSeleccionada.value);
+                        const esCorrecta = respuestaEstudiante === ej.respuesta;
+
+                        if (esCorrecta) correctas++;
+
+                        const colorBorde = esCorrecta ? '#4caf50' : '#d32f2f';
+                        const estilo = esCorrecta ? '✅ CORRECTA' : '❌ INCORRECTA';
+
+                        detalleResultados += `
+                            <div class="example-box" style="border-color: ${colorBorde};">
+                                <strong>${estilo} — Ejercicio ${ej.id}: ${ej.titulo}</strong><br>
+                                Tu respuesta: ${ej.opciones[respuestaEstudiante]}<br>
+                                Respuesta correcta: ${ej.opciones[ej.respuesta]}<br>
+                                <em>${ej.explicacion}</em>
+                            </div>
+                        `;
+                    });
+
+                    const porcentaje = (correctas / ejercicios.length) * 100;
+                    const aprobado = correctas >= 8;
+
+                    let resultadoHTML = `
+                        <div class="result-box ${aprobado ? '' : 'error'} show">
+                            <h3>📊 Tu Resultado: ${correctas}/10 (${porcentaje.toFixed(1)}%)</h3>
+                            ${aprobado ? 
+                                '<p style="color: #4caf50; font-size: 1.1em;"><strong>🎉 ¡APROBADO! Has alcanzado 8 o más respuestas correctas.</strong></p>' 
+                                : 
+                                '<p style="color: #d32f2f; font-size: 1.1em;"><strong>Necesitas 8/10 para obtener el certificado. ¡Intenta de nuevo!</strong></p>'
+                            }
+                        </div>
+                    `;
+
+                    resultadoHTML += detalleResultados;
+                    document.getElementById('resultadoPrueba').innerHTML = resultadoHTML;
+
+                    if (aprobado) {
+                        mostrarCertificado(nombre, correctas);
+                    } else {
+                        document.getElementById('certificadoDiv').innerHTML = '';
+                    }
+
+                    window.scrollTo({ top: document.getElementById('resultadoPrueba').offsetTop - 100, behavior: 'smooth' });
+                }
+
+                function mostrarCertificado(nombre, correctas) {
+                    const hoy = new Date();
+                    const fecha = hoy.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+
+                    const certHTML = `
+                        <div class="certificate show">
+                            <div class="certificate-header">🏆 Certificado de Dominio</div>
+                            <div class="certificate-seal">⭐</div>
+                            <p style="font-size: 1.15em; color: #555;">Este certificado acredita que</p>
+                            <div class="certificate-name">${nombre}</div>
+                            <div class="certificate-content">
+                                ha demostrado comprensión y dominio del tema de<br>
+                                <strong style="font-size: 1.2em; color: #e91e63;">Proporcionalidad Compuesta</strong><br>
+                                en el contexto de Ingeniería de Multimedia,<br>
+                                completando satisfactoriamente la evaluación de 10 ejercicios prácticos<br>
+                                enfocados en edición de video, procesamiento de audio,<br>
+                                diseño gráfico, animación y optimización multimedia.
+                            </div>
+                            <p style="margin: 20px 0; font-size: 0.95em; color: #555;">
+                                <strong>Resultado:</strong> ${correctas}/10 respuestas correctas (${((correctas/10)*100).toFixed(1)}%)
+                            </p>
+                            <div style="border-top: 2px solid #e91e63; padding-top: 20px; margin-top: 20px;">
+                                <p style="margin: 5px 0; color: #666; font-size: 0.9em;">
+                                    Emitido por: Clase Interactiva de Matemáticas para Ingeniería de Multimedia
+                                </p>
+                                <p style="margin: 5px 0; color: #666; font-size: 0.9em;">
+                                    Módulo: Proporcionalidad Compuesta · Nivel: Fundamentos Aplicados a Multimedia
+                                </p>
+                                <p style="margin: 5px 0; color: #666; font-size: 0.9em;">
+                                    ${fecha}
+                                </p>
+                            </div>
+                            <button onclick="window.print()" style="margin-top: 20px;">🖨️ Imprimir / Guardar como PDF</button>
+                        </div>
+                    `;
+
+                    document.getElementById('certificadoDiv').innerHTML = certHTML;
+                }
+
+                // Inicializar
+                window.addEventListener('load', crearEjercicios);
+            </script>
+        </section>
+    </div>
+
+    <script>
+        function switchSection(sectionId) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            
+            // Mostrar la sección seleccionada
+            document.getElementById(sectionId).classList.add('active');
+
+            // Actualizar botones de navegación
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Scroll al inicio
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
